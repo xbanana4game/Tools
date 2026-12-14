@@ -22,3 +22,4 @@
 "Overwatch","%USERPROFILE%\Pictures\Captures\Overwatch\screenshots"
 "TrainValley2","%USERPROFILE%\Pictures\Captures\TrainValley2\screenshots"
 "Palworld","%USERPROFILE%\Pictures\Captures\Palworld\screenshots"
+"Satisfactory","%STEAM_DIR%\userdata\%STEAM_USER_ID%\760\remote\526870\screenshots"

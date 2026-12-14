@@ -88,8 +88,10 @@ REM ======================================================================
 	IF EXIST "%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt.cmd" (
 		CALL "%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt.cmd">"%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt"
 	) ELSE (
-		ECHO ECHO "%%USERPROFILE%%\Documents\My Games\%GAME_NAME%">"%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt.cmd"
-		ECHO ECHO "%%GAME_ROOT_DIR%%\config">>"%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt.cmd"
+		ECHO REM ECHO "%%USERPROFILE%%\Documents\My Games\%GAME_NAME%">"%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt.cmd"
+		ECHO REM ECHO "%%GAME_ROOT_DIR%%\config">>"%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt.cmd"
+		ECHO REM ECHO "%%LOCALAPPDATA%%\%GAME_NAME%" 
+		ECHO REM ECHO "%%APPDATA%%\%GAME_NAME%" 
 		NOTEPAD "%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt.cmd"
 		CALL "%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt.cmd">"%TOOLS_DIR%\Games\G_%GAME_NAME%_settings.txt"
 	)
