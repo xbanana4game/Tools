@@ -7,6 +7,8 @@ CALL %USERPROFILE%\.Tools\Settings.cmd
 SET DRIVE_LETTER_FILE=%CD:~0,2%
 SET DRIVE_LETTER_CMD=%~d0
 REM ---------- Extract.cmd(SettingsOptions) ----------
+REM SET MODE_AS=A
+REM SET MODE_AS=S
 REM SET ARCHIVE_DIR=C:\Archives
 REM SET STORE_DIR=C:\Store
 REM SET DOWNLOADS_PASSWORD=
@@ -35,13 +37,19 @@ IF NOT "%1"=="" (
 	EXIT
 )
 
-CHOICE /C AS /T 3 /D A /M "A:ARCHIVE S:STORE"
-IF %ERRORLEVEL% EQU 1 (
+IF NOT DEFINED MODE_AS CALL :INPUT_MODE_AS
+IF %MODE_AS%==A (
+	ECHO Extract Archive directory.
 	ECHO %ARCHIVE_DIR%
-) ElSE IF %ERRORLEVEL% EQU 2 (
+) ElSE IF %MODE_AS%==S (
+	ECHO Extract Store directory.
 	ECHO %STORE_DIR%
 	SET ARCHIVE_DIR=%STORE_DIR%
 	SET MOVE_STORE_FLG=0
+) ELSE (
+	ECHO ERROR: MODE_AS
+	PAUSE
+	EXIT 1
 )
 
 ECHO ================== LIST ==================
@@ -63,6 +71,15 @@ REM
 REM                                Function
 REM
 REM ======================================================================
+:INPUT_MODE_AS
+	CHOICE /C AS /T 3 /D A /M "A:ARCHIVE S:STORE"
+	IF %ERRORLEVEL% EQU 1 (
+		SET MODE_AS=A
+	) ElSE IF %ERRORLEVEL% EQU 2 (
+		SET MODE_AS=S
+	)
+	EXIT /B
+
 :MAKE_LIST_FILE
 	FOR /D %%i IN ("%ARCHIVE_DIR%\%EXTRACT_YYYY%") DO (
 		FOR %%j IN ("%ARCHIVE_DIR%\%%~ni\DL_*.7z") DO (
